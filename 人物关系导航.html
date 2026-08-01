@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>明朝那些事儿 前四部 · 人物关系导航</title>
+<style>
+:root{--bg:#f8f7f5;--card:#fff;--txt:#222;--mu:#999;--bd:#e8e5df;--r:#8b1a1a;--b:#1a5f8a;--g:#3a6a2a;--go:#8a6d20;--te:#fef0f0;--tg:#eef5fa;--ts:#f0f6ed;--tu:#f3eef7;--tm:#fef7ed;--tf:#fdf3f5;--tx:#f4f4f2;--sh:0 1px 3px rgba(0,0,0,0.06);--hi:#fff3b0}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1a18;--card:#242422;--txt:#d4d4d0;--mu:#999;--bd:#3a3a36;--te:#3d2020;--tg:#1a2f3d;--ts:#253820;--tu:#2a1f30;--tm:#302820;--tf:#352020;--tx:#2a2a28;--hi:#5a4a10}}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+.tb{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:1px solid var(--bd);box-shadow:0 1px 4px rgba(0,0,0,0.05)}
+.tb-inner{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tb-inner input{flex:1;min-width:160px;max-width:300px;border:1px solid var(--bd);border-radius:6px;padding:8px 14px;font-size:13px;background:var(--bg);color:var(--txt);outline:none}
+.tb-inner input:focus{border-color:var(--go)}.tb-inner .rct{font-size:12px;color:var(--mu);white-space:nowrap}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--bd);max-width:1100px;margin:0 auto;padding:0 20px}
+.tabs button{background:none;border:none;padding:10px 18px;font-size:13px;cursor:pointer;color:var(--mu);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s;white-space:nowrap}
+.tabs button:hover{color:var(--txt)}.tabs button.on{color:var(--txt);border-bottom-color:var(--go);font-weight:600}
+.main{max-width:1100px;margin:0 auto;padding:32px 48px 80px}
+.view{display:none}.view.active{display:block}
+.clist{display:flex;flex-direction:column;gap:3px}
+.cis{font-weight:700;font-size:13px;padding:20px 14px 4px;color:var(--txt);border-bottom:2px solid var(--bd);margin:20px 0 4px}.cis:first-child{margin-top:0}
+.citem{padding:12px 16px;background:var(--card);border-radius:6px;border:1px solid var(--bd);box-shadow:var(--sh)}.citem:hover{background:#fefdfb}.citem.hidden{display:none}
+@media(prefers-color-scheme:dark){.citem:hover{background:#2a2a26}}
+.ci-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-bottom:4px}
+.ci-nm{font-weight:700;font-size:14px}.ci-pos{font-size:11px;color:var(--mu);font-weight:500}
+.ci-tg{display:inline-block;padding:1px 7px;border-radius:3px;font-size:10px;font-weight:600;white-space:nowrap}
+.ci-meta{font-size:11px;color:var(--mu);margin-left:auto;white-space:nowrap;min-width:80px;text-align:right}
+.ci-body{font-size:12px;color:#555;line-height:1.6;display:flex;flex-wrap:wrap;gap:4px 16px}
+@media(prefers-color-scheme:dark){.ci-body{color:#b0b0a8}}
+.ci-lbl{color:var(--mu);font-size:11px;white-space:nowrap}
+.bkbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:16px;padding:8px 0}
+.bkbtn{border:1px solid var(--bd);border-radius:13px;padding:4px 12px;font-size:11px;cursor:pointer;background:var(--card);color:var(--txt);white-space:nowrap}
+.bkbtn:hover{background:var(--bg)}.bkbtn.on{background:var(--txt);color:var(--card)}.bkbtn.dimmed{opacity:.35;cursor:default}
+.compact .citem .ci-body[data-lbl="家族"],.compact .citem .ci-body[data-lbl="政绩"],.compact .citem .ci-body[data-lbl="评价"],.compact .citem .ci-body[data-lbl="关系"],.compact .citem .ci-body[data-lbl="派系"],.compact .citem .ci-body[data-lbl="隶属"],.compact .citem .ci-body[data-lbl="原名"],.compact .citem .ci-body[data-lbl="对手"]{display:none}
+.compact .citem{padding:8px 14px}
+.b1{background:var(--te);color:var(--r)}.b2{background:var(--tg);color:var(--b)}.b3{background:var(--ts);color:var(--g)}.b4{background:var(--tu);color:#6a3a8a}.b5{background:var(--tm);color:#8a5a20}.b6{background:var(--tf);color:#8a3a4a}.b7{background:var(--tx);color:#666}
+/* relations */
+.tw{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:20px 18px;overflow-x:auto;box-shadow:var(--sh);margin-bottom:20px}
+.ht{display:flex;align-items:center;min-width:650px;justify-content:center;font-size:12px}
+.ht .nd{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:70px}
+.ht .dot{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;margin-bottom:4px}
+.ht .n{font-weight:600;font-size:12px}.ht .e{font-size:9px;color:var(--mu)}.ht .ar{font-size:16px;color:var(--mu);margin:0 4px}.ht .brc{display:flex;flex-direction:column;align-items:center}
+.ht .brr{display:flex;align-items:center}.ht .vl{width:1px;height:10px;background:var(--bd)}
+.fgrd{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:20px}
+.fcd{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:16px;box-shadow:var(--sh)}
+.fcd h4{font-size:14px;margin-bottom:8px}.fcd .m{display:flex;flex-wrap:wrap;gap:4px;font-size:12px}
+.fcd .m span{padding:2px 8px;border-radius:4px;font-weight:500}.fce{border-left:3px solid #c0392b}.fca{border-left:3px solid #2c7a4a}
+.fnote{font-size:11px;color:var(--mu);margin-top:8px}.vs{font-size:11px;color:var(--mu);margin:4px 0;text-align:center}
+.t1{background:var(--te);color:var(--r)}.t2{background:var(--tg);color:var(--b)}.t3{background:var(--ts);color:var(--g)}.t4{background:var(--tu);color:#6a3a8a}
+/* families */
+.fb{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--sh)}
+.fb h4{font-size:14px;margin-bottom:10px}.ff{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:12px}
+.fn{padding:4px 10px;border-radius:5px;font-weight:600;white-space:nowrap}.fna{background:var(--te);color:var(--r)}.fnb{background:var(--tg);color:var(--b)}.fnc{background:var(--ts);color:var(--g)}.fnd{background:var(--tu);color:#6a3a8a}
+.far{color:var(--mu);font-size:13px;margin:0 2px}.fno{font-size:11px;color:var(--mu)}
+/* positions */
+.pgroup{margin-bottom:24px}.pgroup h4{font-size:14px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+.ptbl{width:100%;border-collapse:collapse;font-size:12px;background:var(--card);border-radius:8px;overflow:hidden;box-shadow:var(--sh);margin-bottom:12px}
+.ptbl td{padding:7px 10px;border-bottom:1px solid var(--bd);vertical-align:top;line-height:1.5}
+/* relation table */
+.rtbl{width:100%;border-collapse:collapse;font-size:12px;background:var(--card);border-radius:8px;overflow:hidden;box-shadow:var(--sh)}
+.rtbl td{padding:7px 10px;border-bottom:1px solid var(--bd);vertical-align:top;line-height:1.5}.rtbl tr.hidden{display:none}
+.rtg{display:inline-block;padding:1px 7px;border-radius:3px;font-size:10px;font-weight:600;white-space:nowrap}
+.rk{background:#fdf0f0;color:#b33}.ra{background:#edf5ed;color:#3a6a2a}.rf{background:#edf4fa;color:#1a5f8a}.rb{background:#fef5ed;color:#a06020}
+/* timeline */
+.tl-bar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}.tl-zoom{display:flex;gap:4px}
+.tl-zoom button{border:1px solid var(--bd);border-radius:12px;padding:3px 10px;font-size:11px;cursor:pointer;background:var(--card);color:var(--txt)}
+.tl-zoom button.on{background:var(--txt);color:var(--card)}.tl-scroll{overflow-x:scroll;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:24px 20px;box-shadow:var(--sh)}
+.tl-canvas{position:relative;height:250px}.tl-grid{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none}
+.tl-grid .gline{position:absolute;top:0;bottom:0;width:1px;background:var(--bd)}.tl-grid .glabel{position:absolute;top:-18px;transform:translateX(-50%);font-size:9px;color:var(--mu)}
+.tl-emperors{position:relative;height:32px;margin-bottom:8px}.tl-emp{position:absolute;height:24px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-weight:600;white-space:nowrap;overflow:hidden;top:4px}
+.tl-events-row{position:relative;height:94px}.tl-ev-dot{position:absolute;width:1px;top:0;height:12px;background:var(--mu)}.tl-ev-dot.major{width:2px;height:16px;background:var(--r)}
+.tl-ev-label{position:absolute;font-size:9px;transform:translateX(-50%);white-space:nowrap;color:var(--mu);text-align:center;cursor:pointer}
+.tl-ev-dot.major+.tl-ev-label{color:var(--txt);font-weight:600;font-size:10px}.tl-ev-label:hover{color:var(--go)!important}
+.tl-lives-row{position:relative;height:86px}.tl-life{position:absolute;height:3px;border-radius:1px;opacity:.45}
+.tl-life-label{position:absolute;font-size:9px;color:var(--mu);white-space:nowrap;transform:translateX(-50%)}
+.tl-detail{margin-top:14px;padding:14px 16px;background:var(--card);border-radius:8px;font-size:12px;line-height:1.7;min-height:40px;border:1px solid var(--bd);box-shadow:var(--sh)}
+mark{background:var(--hi);color:var(--txt);border-radius:2px;padding:0 1px}
+footer{text-align:center;padding:32px 24px;color:var(--mu);font-size:11px;border-top:1px solid var(--bd);margin-top:32px}
+@media(max-width:640px){.tb-inner{flex-direction:column}.tb-inner input{max-width:none}.tabs{overflow-x:auto}.main{padding:16px 12px}.fgrd{grid-template-columns:1fr}.citem .ci-hd{flex-direction:column}.citem .ci-meta{margin-left:0;text-align:left}}
+</style>
+</head>
+<body>
+<div class="tb">
+  <div class="tb-inner">
+    <input type="text" id="s" placeholder="搜索人名、职位、关键词...">
+    <button id="cb" onclick="toggleCompact()" style="border:1px solid var(--bd);border-radius:13px;padding:4px 10px;font-size:11px;cursor:pointer;background:var(--card);color:var(--txt)">📋 紧凑</button>
+    <span class="rct" id="rct"></span>
+  </div>
+  <div class="tabs">
+    <button class="on" onclick="switchTab('chars')">📋 全人物</button>
+    <button onclick="switchTab('rel')">🔗 关系图</button>
+    <button onclick="switchTab('fam')">🌳 世系</button>
+    <button onclick="switchTab('pos')">🏛️ 官职</button>
+    <button onclick="switchTab('tl')">📅 时间轴</button>
+  </div>
+</div>
+<div class="main">
+<div class="view active" id="view-chars">
+  <div class="bkbar"><span style="font-size:11px;color:var(--mu);margin-right:8px">按书筛选：</span><button class="bkbtn on" onclick="setBook('all',this)">📚 全部</button><button class="bkbtn" onclick="setBook('1',this)">📕 一</button><button class="bkbtn" onclick="setBook('2',this)">📗 二</button><button class="bkbtn" onclick="setBook('3',this)">📘 三</button><button class="bkbtn" onclick="setBook('4',this)">📙 四</button><button class="bkbtn dimmed" disabled>📕 五</button><button class="bkbtn dimmed" disabled>📗 六</button><button class="bkbtn dimmed" disabled>📘 七</button></div>
+  <div class="clist" id="cl"></div>
+</div>
+<div class="view" id="view-rel">
+<div class="tw"><p style="font-weight:700;margin-bottom:12px">皇位继承主线</p><div class="ht"><div class="nd"><div class="dot" style="background:var(--r)">璋</div><div class="n">朱元璋</div><div class="e">洪武</div></div><div class="brc"><div class="brr"><span class="ar">→</span><div class="nd"><div class="dot" style="background:var(--r)">标</div><div class="n">朱标</div><div class="e">太子·早逝</div></div></div><div class="vl"></div><div class="brr"><span class="ar" style="visibility:hidden">→</span><div class="nd"><div class="dot" style="background:#c4973b">炆</div><div class="n">朱允炆</div><div class="e">建文·失踪</div></div></div></div><span style="font-size:10px;color:var(--mu);margin:0 6px">靖难</span><div class="nd"><div class="dot" style="background:var(--b)">棣</div><div class="n">朱棣</div><div class="e">永乐</div></div><span class="ar">→</span><div class="nd"><div class="dot" style="background:var(--b)">炽</div><div class="n">朱高炽</div><div class="e">洪熙</div></div><span class="ar">→</span><div class="nd"><div class="dot" style="background:var(--b)">基</div><div class="n">朱瞻基</div><div class="e">宣德</div></div><div class="brc"><div class="brr"><span class="ar">→</span><div class="nd"><div class="dot" style="background:var(--g)">镇</div><div class="n">朱祁镇</div><div class="e">正统/天顺</div></div></div><div class="vl"></div><div class="brr"><span class="ar" style="visibility:hidden">→</span><div class="nd"><div class="dot" style="background:#777">钰</div><div class="n">朱祁钰</div><div class="e">景泰</div></div></div></div><span class="ar">→</span><div class="nd"><div class="dot" style="background:var(--go)">深</div><div class="n">朱见深</div><div class="e">成化</div></div><span class="ar">→</span><div class="nd"><div class="dot" style="background:var(--go)">樘</div><div class="n">朱祐樘</div><div class="e">弘治</div></div><span class="ar">→</span><div class="nd"><div class="dot" style="background:#8a4a6a">照</div><div class="n">朱厚照</div><div class="e">正德</div></div><span class="ar">→</span><div class="nd"><div class="dot" style="background:var(--r)">熜</div><div class="n">朱厚熜</div><div class="e">嘉靖</div></div><span class="ar">→</span><div class="nd"><div class="dot" style="background:var(--r)">坖</div><div class="n">朱载坖</div><div class="e">隆庆</div></div></div></div>
+<div class="fgrd">
+<div class="fcd fce"><h4>⚔️ 淮西帮 vs 浙东派</h4><div class="m"><span class="t1">淮西帮</span>李善长·徐达·常遇春·汤和·蓝玉·胡惟庸·冯胜·傅友德</div><div class="vs">🆚</div><div class="m"><span class="t3">浙东派</span>刘基·宋濂·杨宪</div><div class="fnote">朱元璋同乡武将集团 vs 读书人。刘基被毒杀。</div></div>
+<div class="fcd fce"><h4>⚔️ 建文党 vs 燕王党</h4><div class="m"><span class="t1">建文党</span>方孝孺·齐泰·黄子澄·铁铉·盛庸·卓敬·耿炳文</div><div class="vs">🆚</div><div class="m"><span class="t2">燕王党</span>姚广孝·张玉✝·朱能·丘福·张辅·郑和</div><div class="fnote">朱棣胜→建文党被清洗殆尽。</div></div>
+<div class="fcd fce"><h4>⚔️ 太子党 vs 汉王党</h4><div class="m"><span class="t3">太子党</span>三杨·解缙✝·夏原吉</div><div class="vs">🆚</div><div class="m"><span class="t2">汉王党</span>朱高煦·少数武将</div><div class="fnote">解缙"好圣孙"决定胜负。朱高炽赢，解缙死。</div></div>
+<div class="fcd fce"><h4>⚔️ 文官 vs 太监</h4><div class="m"><span class="t3">文官</span>三杨(凋零)·于谦·刘球✝</div><div class="vs">🆚</div><div class="m"><span class="t4">太监</span>王振·喜宁·曹吉祥</div><div class="fnote">三杨死→王振无人可制→土木堡。</div></div>
+<div class="fcd fce"><h4>⚔️ 于谦派 vs 夺门派</h4><div class="m"><span class="t3">于谦派</span>于谦✝·范广✝·陈循</div><div class="vs">🆚</div><div class="m"><span class="t2">夺门派</span>石亨✝·曹吉祥✝·徐有贞</div><div class="fnote">夺门→于谦死。夺门派内斗→全灭。</div></div>
+<div class="fcd fca"><h4>🤝 三杨合作</h4><div class="m"><span class="t3">杨士奇</span>管家·四朝 <span class="t3">杨荣</span>参谋 <span class="t3">杨溥</span>坚守</div><div class="fnote">辅政四朝。全凋零→王振无人可制。</div></div>
+<div class="fcd fce"><h4>⚔️ 万贵妃党 vs 正直文官（成化）</h4><div class="m"><span class="t4">万贵妃党</span>万贵妃·汪直·梁芳·万安·刘吉·李孜省·继晓</div><div class="vs">🆚</div><div class="m"><span class="t3">正直文官</span>商辂·彭时·王恕·马文升</div><div class="fnote">万贵妃后宫→汪直西厂→梁芳管钱→万安内阁→方士管皇帝身体。</div></div>
+<div class="fcd fce"><h4>⚔️ 刘瑾 vs 文官（正德）</h4><div class="m"><span class="t4">太监(八虎)</span>刘瑾·张永·谷大用·马永成</div><div class="vs">🆚</div><div class="m"><span class="t3">文官</span>刘健·谢迁·李东阳·王阳明</div><div class="fnote">朱厚照贪玩→刘瑾实际掌权。刘健谢迁被赶走，王阳明被贬龙场。最终八虎内斗→刘瑾被凌迟。</div></div>
+<div class="fcd fce"><h4>⚔️ 大礼议：嘉靖 vs 群臣</h4><div class="m"><span class="t1">嘉靖+张璁</span>要给生父上皇帝尊号</div><div class="vs">🆚</div><div class="m"><span class="t3">杨廷和+200余官员</span>反对——"您继的是堂兄的位，父亲只能是朱祐樘"</div><div class="fnote">15岁藩王少年 vs 三朝元老。三年大礼议——嘉靖赢了。杨廷和被罢免，反对者被廷杖打死16人。从此嘉靖确立了对文官集团的绝对控制。</div></div>
+<div class="fcd fce"><h4>⚔️ 严嵩党 vs 清流（嘉靖朝）</h4><div class="m"><span class="t4">严嵩党</span>严嵩·严世蕃·赵文华</div><div class="vs">🆚</div><div class="m"><span class="t3">清流</span>夏言✝·杨继盛✝·徐阶·海瑞</div><div class="fnote">青词宰相的十四年。严嵩靠嘉靖的信任排除异己：夏言被斩首、杨继盛被斩首。但徐阶忍了十四年终于等到机会——1562年扳倒严嵩。</div></div>
+<div class="fcd fce"><h4>⚔️ 胡宗宪 vs 倭寇</h4><div class="m"><span class="t2">明军</span>胡宗宪·戚继光·俞大猷</div><div class="vs">🆚</div><div class="m"><span class="t1">倭寇</span>汪直(倭商)·徐海✝·王翠翘✝</div><div class="fnote">不靠硬打的剿倭策略。离间+收买+利用女人劝降→徐海覆灭。诱捕汪直斩首→倭寇失去统一领导反而更乱。</div></div>
+<div class="fcd fca"><h4>🤝 弘治三君子 vs 成化旧势力</h4><div class="m"><span class="t3">弘治三君子</span>刘健(断公)·李东阳(谋公)·谢迁(尤侃侃)</div><div class="vs">🆚</div><div class="m"><span class="t1">成化旧势力</span>万安·刘吉·李孜省·继晓·梁芳</div><div class="fnote">朱祐樘即位→三君子清理旧势力→弘治中兴从打扫垃圾桶开始。</div></div>
+</div>
+<table class="rtbl"><tbody>
+<tr><td><strong>朱元璋</strong></td><td><span class="rtg rk">杀</span></td><td>李善长/蓝玉/冯胜/傅友德/胡惟庸</td><td>为朱允炆扫路→杀光功臣→孙子丢了江山</td></tr>
+<tr><td><strong>朱棣</strong></td><td><span class="rtg rk">篡位/清洗</span></td><td>朱允炆/方孝孺/铁铉</td><td>叔叔夺位→恐怖清洗→合法性焦虑驱动一生</td></tr>
+<tr><td><strong>三杨</strong></td><td><span class="rtg ra">辅政四朝</span></td><td>朱高炽→朱瞻基→朱祁镇</td><td>全死→王振专权→土木堡</td></tr>
+<tr><td><strong>朱祁镇</strong></td><td><span class="rtg rb">绝对信任</span></td><td>王振</td><td>"王先生"→亲征→被俘</td></tr>
+<tr><td><strong>于谦</strong></td><td><span class="rtg rk">救→被杀</span></td><td>朱祁镇</td><td>救了明朝→被救的人处死</td></tr>
+<tr><td><strong>徐有贞</strong></td><td><span class="rtg rk">一句话杀</span></td><td>于谦</td><td>"不杀于谦此举为无名"</td></tr>
+<tr><td><strong>万贵妃</strong></td><td><span class="rtg rb">专宠→阴影</span></td><td>朱见深</td><td>大17岁的宫女→一生离不开</td></tr>
+<tr><td><strong>弘治三君子</strong></td><td><span class="rtg ra">弘治中兴</span></td><td>朱祐樘</td><td>刘健断·李东阳谋·谢迁侃</td></tr>
+<tr><td><strong>刘瑾</strong></td><td><span class="rtg rk">太监专权</span></td><td>朱厚照</td><td>八虎之首→凌迟处死</td></tr>
+<tr><td><strong>江彬</strong></td><td><span class="rtg rk">武将专权</span></td><td>朱厚照/杨廷和</td><td>陪皇帝玩打仗起家→皇帝死后被诛杀</td></tr>
+<tr><td><strong>王阳明</strong></td><td><span class="rtg ra">平叛悟道</span></td><td>刘瑾/宁王</td><td>被贬龙场悟道→35天平宁王之乱</td></tr>
+<tr><td><strong>嘉靖vs杨廷和</strong></td><td><span class="rtg rb">大礼议</span></td><td>张璁/200官员</td><td>15岁少年三年击败三朝元老→确立绝对皇权</td></tr>
+<tr><td><strong>严嵩</strong></td><td><span class="rtg rk">专权→倒台</span></td><td>夏言✝·杨继盛✝·徐阶</td><td>青词上位→排除异己→十四年后被扳倒</td></tr>
+<tr><td><strong>徐阶</strong></td><td><span class="rtg ra">隐忍十四年</span></td><td>严嵩</td><td>表面恭顺暗中布局→1562一举扳倒→提拔张居正</td></tr>
+<tr><td><strong>胡宗宪</strong></td><td><span class="rtg ra">离间计</span></td><td>徐海·王翠翘·汪直</td><td>收买部将+离间盟友+利用女人→围杀→狱中自杀</td></tr>
+<tr><td><strong>海瑞</strong></td><td><span class="rtg rk">骂皇帝</span></td><td>嘉靖</td><td>抬棺材上书"嘉靖者家家皆净"→被关未杀→获释</td></tr>
+<tr><td><strong>隆庆开关</strong></td><td><span class="rtg ra">废除海禁</span></td><td>朱载坖</td><td>开放海外贸易→倭寇大幅减少→张居正改革奠基</td></tr>
+</tbody></table>
+</div>
+<div class="view" id="view-fam">
+<div class="fb"><h4>🏰 朱家皇族</h4><div class="ff"><span class="fn fna">朱元璋</span><span class="far">→</span><span class="fn fna">朱标</span><span class="far">→</span><span class="fn" style="background:var(--tx);color:var(--txt)">朱允炆(失踪)</span> <span class="fn fna">朱棣(永乐)</span><span class="far">→</span><span class="fn fna">朱高炽</span><span class="far">→</span><span class="fn fna">朱瞻基</span><span class="far">→</span><span class="fn fna">朱祁镇</span><span class="far">→</span><span class="fn fna">朱见深(成化)</span><span class="far">→</span><span class="fn fna">朱祐樘(弘治)</span><span class="far">→</span><span class="fn fna">朱厚照(正德)</span><span class="far">→</span><span class="fn fna">朱厚熜(嘉靖)</span><span class="far">→</span><span class="fn fna">朱载坖(隆庆)</span></div><div class="fno" style="margin-top:6px">杀功臣为孙子铺路→孙子被儿子夺位。37岁早死→9岁即位→土木堡。被俘皇帝的孙子靠宫女保护活下来→弘治中兴。</div></div>
+<div class="fb"><h4>🏠 徐达家族</h4><div class="ff"><span class="fn fnb">徐达(魏国公)</span><span class="far">→</span><span class="fn fnb">徐辉祖(建文忠臣)</span> <span class="fn fna">徐皇后→嫁朱棣</span><span class="far">→</span><span class="fn fna">朱高炽(外孙)</span></div></div>
+<div class="fb"><h4>🏠 常遇春—蓝玉</h4><div class="ff"><span class="fn fnb">常遇春(鄂国公)</span><span class="far">→妻弟→</span><span class="fn fnb">蓝玉(凉国公·被杀)</span> <span class="fn fnb">常遇春</span><span class="far">→</span><span class="fn fna">常氏(太子妃)</span><span class="far">→</span><span class="fn" style="background:var(--tx);color:var(--txt)">朱允炆(外孙)</span></div></div>
+<div class="fb"><h4>🏠 张玉—张辅</h4><div class="ff"><span class="fn fnb">张玉</span><span class="far">→战死东昌(1400)→</span><span class="fn fnb">张辅(英国公)</span><span class="far">→战死土木堡(1449)</span></div></div>
+<div class="fb"><h4>🏠 李善长—胡惟庸</h4><div class="ff"><span class="fn fnb">李善长(韩国公)</span><span class="far">→推荐→</span><span class="fn fnb">胡惟庸(末代丞相)</span><span class="far">→</span><span class="fno">1380胡案→1390李被株连</span></div></div>
+<div class="fb"><h4>🏠 李文忠—李景隆</h4><div class="ff"><span class="fn fnb">李文忠(曹国公)</span><span class="far">→</span><span class="fn fnb">李景隆(建文统帅→投降)</span></div></div>
+<div class="fb"><h4>🏠 汤和</h4><div class="ff"><span class="fn fnb">汤和(信国公·唯一善终)</span><span class="fno">最早交兵权·告老·喝酒钓鱼·到死叫"重八"</span></div></div>
+<div class="fb"><h4>🏠 于谦</h4><div class="ff"><span class="fn fnc">于谦(兵部尚书)</span><span class="fno">1457被杀·抄家空无一物</span> <span class="fn fnc">于冕(子·流放后赦免)</span></div></div>
+<div class="fb"><h4>🏠 太监权力链</h4><div class="ff"><span class="fn fnd">郑和(善终)</span><span class="far">→</span><span class="fn fnd">王振(土木堡被杀)</span><span class="far">→</span><span class="fn fnd">曹吉祥(谋反被杀)</span><span class="far">→</span><span class="fn fnd">汪直(被贬)</span><span class="far">→</span><span class="fn fnd">怀恩(善终)</span></div></div>
+<div class="fb"><h4>🏠 成化利益网</h4><div class="ff"><span class="fn fnb">万贵妃(后宫)</span><span class="far">→</span><span class="fn fnd">汪直(西厂)</span> <span class="fn fnd">梁芳(管钱)</span><span class="far">→</span><span class="fn fnc">万安(首辅)</span> <span class="fn fnc">刘吉</span><span class="far">→</span><span class="fn" style="background:var(--tx);color:var(--txt)">李孜省(炼丹)</span> <span class="fn" style="background:var(--tx);color:var(--txt)">继晓(春药)</span></div></div>
+<div class="fb"><h4>🏠 弘治三君子</h4><div class="ff"><span class="fn fnc">刘健(断公)</span> <span class="fn fnc">李东阳(谋公)</span> <span class="fn fnc">谢迁(尤侃侃)</span><span class="far">→辅佐→</span><span class="fn fna">朱祐樘</span><span class="fno">→弘治中兴</span></div></div>
+<div class="fb"><h4>🏠 沐英—世镇云南</h4><div class="ff"><span class="fn fnb">沐英(黔国公)</span><span class="far">→子孙世代镇守云南</span><span class="fno">延续到明朝灭亡（280年）</span></div></div>
+</div>
+<div class="view" id="view-pos">
+<div class="pgroup"><h4>一、内阁/中书省</h4><table class="ptbl"><tbody><tr><td>中书省丞相</td><td>正一品</td><td>总理全国政务。1380年胡惟庸案后永久废除</td><td>李善长·胡惟庸</td></tr><tr><td>内阁大学士</td><td>正五品→实权大</td><td>朱棣创立的"顾问"职位。后来演变为实际宰相</td><td>解缙·三杨·徐有贞</td></tr><tr><td>内阁首辅</td><td>无正式品级</td><td>内阁排名第一者。实际上的丞相</td><td>杨士奇·徐有贞·万安</td></tr></tbody></table></div>
+<div class="pgroup"><h4>二、六部</h4><table class="ptbl"><tbody><tr><td>吏部尚书</td><td>正二品</td><td>管官：任免考核升迁。六部之首</td><td>蹇义</td></tr><tr><td>户部尚书</td><td>正二品</td><td>管钱：赋税财政户口土地</td><td>夏原吉</td></tr><tr><td>礼部尚书</td><td>正二品</td><td>管礼仪科举外交</td><td>杨溥(兼)</td></tr><tr><td>兵部尚书</td><td>正二品</td><td>管军令武官人事边防。调兵权与统兵权分离</td><td>于谦·齐泰</td></tr><tr><td>刑部尚书</td><td>正二品</td><td>管司法审判监狱</td><td>—</td></tr><tr><td>工部尚书</td><td>正二品</td><td>管工程水利营造</td><td>杨荣(兼)</td></tr></tbody></table></div>
+<div class="pgroup"><h4>三、九卿体系</h4><p style="font-size:12px;color:var(--mu);margin-bottom:8px"><b>大九卿</b>：六部尚书+都察院都御史+大理寺卿+通政使。9人构成中央政府核心决策层。</p><table class="ptbl"><tbody><tr><td>都察院都御史</td><td>正二品</td><td>最高监察官。"总宪"。和六部尚书并列朝班</td><td>—</td></tr><tr><td>大理寺卿</td><td>正三品</td><td>最高审判复核。和刑部都察院合称"三法司"</td><td>—</td></tr><tr><td>通政使</td><td>正三品</td><td>通政司长官。管全国奏章上达和皇帝批示下发</td><td>—</td></tr></tbody></table><p style="font-size:12px;color:var(--mu);margin:12px 0 8px"><b>小九卿</b>：太常寺卿、太仆寺卿、光禄寺卿、鸿胪寺卿、国子监祭酒、翰林院学士等。品级低，管具体事务，不参与核心决策。</p></div>
+<div class="pgroup"><h4>四、监察与司法</h4><table class="ptbl"><tbody><tr><td>都察院都御史</td><td>正二品</td><td>最高监察官。可弹劾任何人</td><td>—</td></tr><tr><td>六科给事中</td><td>正七品</td><td>对应六部各设给事中。以小官制大官</td><td>—</td></tr><tr><td>大理寺卿</td><td>正三品</td><td>最高审判复核。三法司之一</td><td>—</td></tr><tr><td>锦衣卫指挥使</td><td>正三品</td><td>皇帝直属特务机构。可绕过司法直接逮捕审讯</td><td>—</td></tr><tr><td>北镇抚司镇抚使</td><td>从四品</td><td>管诏狱——皇帝亲办案件专用监狱</td><td>—</td></tr><tr><td>锦衣卫校尉</td><td>—</td><td>基层情报人员</td><td>袁彬</td></tr></tbody></table></div>
+<div class="pgroup"><h4>五、武职与爵位</h4><table class="ptbl"><tbody><tr><td>五军都督府</td><td>正一品</td><td>分前后左右中五府。统兵权无调兵权</td><td>朱能·丘福·张辅</td></tr><tr><td>征虏大将军</td><td>临时差遣</td><td>战时最高统帅。仗打完交还兵权</td><td>徐达·蓝玉</td></tr><tr><td>卫指挥使</td><td>正三品</td><td>一卫约5600人。军户世袭</td><td>—</td></tr><tr><td>千户</td><td>正五品</td><td>一所约1120人</td><td>张子明</td></tr><tr><td>国公</td><td>超品</td><td>最高爵位</td><td>徐达·常遇春·张辅</td></tr></tbody></table></div>
+<div class="pgroup"><h4>六、宦官体系</h4><table class="ptbl"><tbody><tr><td>司礼监掌印太监</td><td>宦官最高</td><td>掌印玺+批红权。太监权力的真正来源</td><td>王振·怀恩</td></tr><tr><td>司礼监秉笔太监</td><td>次高</td><td>替皇帝写批示</td><td>曹吉祥</td></tr><tr><td>东厂提督</td><td>太监专任</td><td>特务机构首脑。监视百官+锦衣卫</td><td>尚铭</td></tr><tr><td>西厂提督</td><td>太监专任</td><td>比东厂更可怕（1477-1482）</td><td>汪直</td></tr><tr><td>内官监太监</td><td>—</td><td>管宫廷物资采办</td><td>郑和</td></tr><tr><td>御马监太监</td><td>—</td><td>管马匹+部分禁军。太监中唯一有兵权的</td><td>汪直</td></tr></tbody></table></div>
+<div class="pgroup"><h4>七、地方官制</h4><table class="ptbl"><tbody><tr><td colspan="4" style="background:#f8f7f5;font-weight:600;font-size:11px">中央派出 — 从临时差遣变成常设总督</td></tr><tr><td>总督</td><td>临时→常设（正二品以上）</td><td>统管数省军政。明初为临时差遣，后期逐渐常设。权力凌驾于三司之上。如：宣大总督、蓟辽总督</td><td>杨一清(三边总督)</td></tr><tr><td>巡抚</td><td>临时→常设（从二品以上）</td><td>一省或数府的军政最高长官。原为中央派出的"巡视安抚"官，后来成为事实上的省长，布政使成了他的下级。于谦曾任河南山西巡抚</td><td>于谦(河南山西巡抚)</td></tr><tr><td colspan="4" style="background:#f8f7f5;font-weight:600;font-size:11px">地方三司 — 行政/司法/军事三条线互不统属</td></tr><tr><td>承宣布政使</td><td>从二品</td><td>一省行政长官。管民政财政。在巡抚出现前是全省一把手</td><td>铁铉(山东布政使)</td></tr><tr><td>提刑按察使</td><td>正三品</td><td>一省司法长官</td><td>—</td></tr><tr><td>都指挥使</td><td>正二品</td><td>一省军事长官。三司互不统属</td><td>—</td></tr></tbody></table><div class="fnote">💡 朱元璋设三司分权→谁也不能在一个省里只手遮天。但三司互不统属导致效率低下→中央派"巡抚"协调→巡抚从临时变成常设→成为实际省长。再往上派"总督"协调数省→总督成了大区长官。</div></div>
+<div class="pgroup"><h4>八、荣誉加衔</h4><table class="ptbl"><tbody><tr><td>太师/太傅/太保（三公）</td><td>正一品</td><td>最高荣誉头衔</td><td>李善长(太师)</td></tr><tr><td>少师/少傅/少保（三孤）</td><td>从一品</td><td>稍低于三公。实权人物常兼此衔</td><td>杨士奇·于谦(少保)</td></tr><tr><td>太子少师/少傅/少保</td><td>正二品</td><td>太子名义老师。大多只是荣誉头衔</td><td>姚广孝·于谦</td></tr></tbody></table></div>
+</div>
+<div class="view" id="view-tl">
+<div class="tl-bar"><span style="font-size:11px;color:var(--mu)">缩放：</span><div class="tl-zoom"><button onclick="zoomTL(8,this)">8</button><button onclick="zoomTL(10,this)" class="on">10</button><button onclick="zoomTL(12,this)">12</button><button onclick="zoomTL(14,this)">14</button></div><span style="font-size:10px;color:var(--mu);margin-left:auto">👑皇帝 · ⚡事件 · 🧬人物</span></div>
+<div class="tl-scroll"><div class="tl-canvas" id="tlcanvas"><div class="tl-grid" id="tlg"></div><div class="tl-emperors" id="tlemp"></div><div class="tl-events-row" id="tlev"></div><div class="tl-lives-row" id="tllife"></div></div></div>
+<div class="tl-detail" id="tldetail"><span style="color:var(--mu)">👆 点击事件标记查看详情</span></div>
+</div>
+</div>
+<footer>基于《明朝那些事儿》第一/二/三/四部整理 · 1328–1572 · <span id="tc"></span>位核心人物</footer>
+
+<script>
+// ==================== DATA LAYER ====================
+// 读完一本新书时只需往对应数组追加人物即可
+// 格式: [name, pos, tag, book, meta, family, achieve, key, rating, eval]
+var BKS=[{id:1,name:'洪武大帝',yr:'1328–1402'},{id:2,name:'万国来朝',yr:'1402–1442'},{id:3,name:'妖孽宫廷',yr:'1442–1521'},{id:4,name:'粉饰太平',yr:'1521–1572'}];
+var CH=[];
+
+// ==== 第一部 · 洪武大帝 ====
+CH.push.apply(CH,[
+['朱元璋','明太祖·洪武皇帝','皇帝','1','1398病逝·70岁','父朱五四·妻马皇后·子朱标/朱棣等26子','驱逐蒙元恢复中华 · 废丞相六部直属皇帝 · 卫所制 · 鱼鳞册+黄册 · 分封藩王 · 大明律+大诰 · 锦衣卫','乞丐→皇帝。废丞相、杀功臣、立锦衣卫、分封藩王。为孙子扫清一切障碍，结果孙子被儿子夺了位。','★★★★☆','顶级创业者。问题不是残暴而是算错——杀光武将为朱允炆铺路，结果孙子死于无将可用。'],
+['马皇后','孝慈高皇后','女性','1','1382病逝','郭子兴养女·夫朱元璋','','朱元璋唯一信任的人。怀滚烫的饼送给被囚的丈夫，胸口烫烂。临死拒医——"我死了你会杀太医。"','★★★★★','朱元璋的"刹车"。她活着时朱元璋还是"人"，她死后只剩下"皇帝"。'],
+['朱标','皇太子（监国辅政）','皇帝','1','1392病逝·37岁','朱元璋长子·子朱允炆·妻常氏(常遇春女)','监国辅政 · 巡视陕西 · 调和朱元璋与大臣','仁厚有主见。为救老师跳水池。他若不死，蓝玉不用死，靖难之役不会发生。','★★★★★','明朝最可惜的"如果"。他若不死，蓝玉不用死，靖难之役不会发生。'],
+['朱允炆','建文帝（在位4年）','皇帝','1','1402失踪','朱元璋之孙·朱标之子','建文新政：宽刑省狱 · 减轻赋税 · 提高文官地位','善良仁慈且软弱。削藩先易后难。"勿伤朕叔"绑住自家将领。南京城破后失踪。','★★☆☆☆','一个好人，一个坏皇帝。善良仁慈在刀光剑影的时代是最好的缺点。'],
+['朱棣','明成祖·永乐皇帝','皇帝','1 2','1424死于北征·64岁','朱元璋第四子·妻徐皇后(徐达女)·子朱高炽/朱高煦','迁都北京 · 紫禁城 · 下西洋 · 五征漠北 · 《永乐大典》· 平安南 · 内阁 · 东厂','以篡位者登基，用22年证明自己。合法性焦虑驱动一切。死在北征军营，遗言"夏原吉爱我"。','★★★★☆','功业顶级。但一切辉煌源于"得位不正"的合法性焦虑。'],
+['郭子兴','濠州红巾军元帅','对手','1','1355病逝','朱元璋岳父·马皇后养父','','有眼光没格局。给了朱元璋第一块跳板。最好的遗产是马皇后。','',''],
+['刘继祖','凤阳农民','小人物','1','善终(追封义惠侯)','','','朱元璋全家饿死时给了块地下葬。一念之善改变中国历史。','',''],
+['徐达','征虏大将军·魏国公','武将','1','1385病逝','子徐辉祖/徐增寿·女徐皇后(嫁朱棣)','','开国第一大将，从未打过败仗。极度谦逊——朱元璋灌醉抬到吴王府，醒来跪地请罪。','★★★★★','完美的武将。能打仗能谦逊能守分寸。'],
+['常遇春','征虏副将军·鄂国公','武将','1','1369暴卒·39岁','妻弟蓝玉·女常氏(太子妃)','','第二大将。"常十万"——给我十万人就能横扫天下。采石矶单人持戈跳上岸开路。','★★★★☆','勇猛第一残暴也第一。暴卒反而保全了名节。'],
+['汤和','征南将军·信国公','武将','1','1395病逝·唯一善终','朱元璋发小','','最早交兵权。告老还乡后每天喝酒钓鱼不见客。到死叫朱元璋"重八"。','★★★★★','真正懂朱元璋的人。到死叫"重八"。'],
+['李文忠','大都督·曹国公','武将','1','1384病逝·46岁','朱元璋外甥·子李景隆','','朱元璋最信任的晚辈将领。死得早反而保全了名节。','',''],
+['邓愈','征西将军·卫国公','武将','1','1377病逝·40岁','','','16岁领兵。开国最年轻的国公。早逝避过洪武清洗。','',''],
+['沐英','征南将军·黔国公·世镇云南','武将','1','1392病逝·48岁','朱元璋养子','','平定云南后世代镇守。沐氏镇守云南280年直到明亡。','',''],
+['冯胜','征虏大将军·宋国公','武将','1','1395被赐死','淮西帮','','北伐西路军主帅。蓝玉案后被牵连赐死。洪武末年被杀的最后一批开国武将。','',''],
+['傅友德','征南大将军·颍国公','武将','1','1394被赐死','','','平定四川、云南主帅。当着使者面杀二子后自刎。','',''],
+['蓝玉','大将军·凉国公','武将','1','1393被杀·剥皮实草','常遇春妻弟·外甥女常氏(太子妃)','','捕鱼儿海大捷终结北元。居功自傲到无法无天。朱标活着是柱石，朱标死了就成巨石。蓝玉案株连1.5万余人。','★★★☆☆','军事天才+政治白痴。朱标活→柱石，朱标死→巨石。'],
+['刘基','御史中丞·诚意伯','文臣','1','1375被毒杀','浙东派领袖·对手李善长/胡惟庸','','首席谋士。龙湾、鄱阳湖战略制定者。太聪明太清高。被胡惟庸毒杀（朱元璋默许）。','★★★★☆','战略眼光顶级，情商低级。知道太多又不会藏锋。'],
+['宋濂','翰林学士·《元史》总裁','文臣','1','1381流放·病死途中','朱标老师·浙东派','','开国第一文士。因孙子卷入胡惟庸案被判死刑。朱标跳水池+马皇后求情才改流放。','',''],
+['朱升','翰林学士','文臣','1','辞官归隐·善终','','','献给朱元璋"高筑墙、广积粮、缓称王"九字战略。打完天下立刻辞官走人。','',''],
+['李善长','左丞相·韩国公·太师','文臣','1','1390被杀·77岁','淮西帮领袖·↓推荐胡惟庸','','朱元璋的"萧何"。贪恋权位不肯退休。胡惟庸案十年后被株连，全家七十余口处死。','★★★☆☆','最好后勤总管，最差政治判断。'],
+['胡惟庸','左丞相（末代）','文臣','1','1380被杀','淮西帮·李善长推荐','','中国最后一任丞相。被以谋反罪处死。直接后果：丞相制度永久废除。株连约3万余人。','★★☆☆☆','不是他"谋反"——是他让朱元璋觉得他"可能"谋反。'],
+['杨宪','中书省参知政事','文臣','1','1370被处死','浙东派·刘基好友','','刘基说他"有相才无相器"。结党营私，第一个被清洗的高级文官。','',''],
+['韩林儿','大宋皇帝（小明王）','对手','1','1366溺死','','','朱元璋尊其正朔多年。派廖永忠"迎接"→途中"意外"溺死。','',''],
+['陈友谅','大汉皇帝','对手','1','1363鄱阳湖战死','','','元末群雄中最强者。心狠手辣——杀上司、杀老板登基。60万水军vs20万。铁索连舟→火攻→溃败。','',''],
+['张士诚','大周皇帝','对手','1','1367被俘自缢','','','盐商出身。小富即安。被俘后说"你只是运气比我好"→绝食而死。','',''],
+['张子明','千户（洪都送信人）','小人物','1','1363被杀','隶属:朱文正','','穿越60万大军去求救。被俘→被逼劝降→喊"援军马上就到！"→被杀。洪都守住了。','★★★★★','生死间选择了真话。一声呐喊救了洪都。'],
+['朱文正','大都督·洪都守将','武将','1','被囚禁至死','朱元璋之侄','','洪都保卫战2万守军抵抗陈友谅60万大军85天。守城天才。战后不满赏赐被囚禁。','',''],
+['廖永忠','水军大将·德庆侯','武将','1','1375被赐死','','','鄱阳湖水战核心将领。奉命"迎接"韩林儿→韩林儿"意外"溺死。他知道太多。','',''],
+['韩成','朱元璋亲兵','小人物','1','1363鄱阳湖阵亡','','','鄱阳湖朱元璋被围→韩成换穿朱元璋衣服→喊"我就是朱元璋！"→投湖自尽→真朱元璋趁机突围。','',''],
+['方孝孺','翰林侍讲·文学博士','文臣','1','1402被诛十族','建文党核心','','写下"燕贼篡位"→"便十族奈我何"→中国历史上唯一诛十族。873条人命。','★★★★★','读书人的骨头。"便十族奈我何"让后人知道中国人有不弯腰的。'],
+['齐泰','兵部尚书(建文朝)','文臣','1','1402被灭族','建文党·削藩主导人','','和黄子澄共同主导削藩。先易后难给了朱棣准备时间。','',''],
+['黄子澄','太常寺卿·翰林学士(建文朝)','文臣','1','1402被灭族','建文党·削藩主导人','','建文帝核心谋士。推荐的李景隆葬送了建文江山。','',''],
+['卓敬','户部侍郎','文臣','1','1402被杀','建文党','','削藩时建议将朱棣改封南昌（釜底抽薪）。建文帝不纳。','',''],
+['铁铉','山东布政使·兵部尚书(建文朝)','文臣','1','1402被油炸','建文党','','济南保卫战：诈降→铁板砸朱棣马头→挂朱元璋画像退敌。被俘→"忠臣的肉怎么会不好吃"→油炸。','★★★★★','"忠臣的肉怎么会不好吃"——中国历史上最硬的骨头之一。'],
+['耿炳文','长兴侯·征虏大将军(建文朝)','武将','1','靖难后自杀','建文党','','中国历史上最会守城的人。建文帝派他去进攻→非其所长→被撤换→换李景隆→全完了。','★★★☆☆','最会"守"的人被派去"攻"。'],
+['盛庸','平燕将军(建文朝统帅)','武将','1','投降后狱中自杀','建文党','','靖难中唯一真正击败过朱棣的朝廷将领（东昌之战）。但启用太晚。','',''],
+['李景隆','征虏大将军(建文朝统帅)','武将','1','投降后囚禁至死','李文忠之子','','史上最离谱统帅。郑村坝50万vs几万→惨败。最后打开金川门迎接朱棣入城。','☆☆☆☆☆','史上最离谱统帅。最后打开城门迎接敌人。'],
+['扩廓帖木儿','元朝河南王·汉名王保保','蒙古','1','1375卒于草原','','','"天下奇男子"——朱元璋评价。七次招降全失败。朱元璋一生最想得到的人。','',''],
+['姚广孝','太子少师·僧录司左善世','文臣','1','1418病逝·善终','燕王党·靖难总设计师·法号道衍','','初见朱棣："我送您一顶白帽子"（王+白=皇）。功成后拒绝一切封赏。','★★★★★','什么都不要，只为"做成一件事"而活。'],
+['张玉','都指挥佥事·荣国公(追封)','武将','1','1400东昌战死','燕王党·子张辅','','朱棣最信任的大将。东昌之战为救朱棣冲入敌阵战死。朱棣痛哭："张玉是我的左右手！"','★★★★☆','朱棣的"左右手"。替朱棣挡了致命一击。'],
+['朱能','左军都督·成国公','武将','1','1406病逝于军中','燕王党','','朱棣帐下仅次于张玉的猛将。靖难之役屡立战功。','',''],
+['丘福','中军都督·淇国公','武将','1','1409北征战败身亡','燕王党','','靖难功臣。永乐七年率10万大军北征→轻敌冒进→全军覆没。','',''],
+]);
+
+// ==== 第二部 · 万国来朝 ====
+CH.push.apply(CH,[
+['郑和','内官监太监·下西洋正使','太监','2','1433死于海上','原名:马三保·云南回族·被俘入宫','','人类最伟大的航海家，是个太监。率27800人舰队七下西洋直达非洲。1433年第七次归途中死在海上。','★★★★★','人类最伟大航海家。死后中国退出印度洋。'],
+['解缙','内阁大学士·《永乐大典》总裁','文臣','2','1415冻死狱中·47岁','太子党·明代第一才子','','19岁进士。主编《永乐大典》。"好圣孙"决定太子→得罪朱高煦→入狱→"解缙还在啊？"→灌醉埋雪中冻死。','★★★★☆','智商和情商成反比的终极案例。编了人类最大的书，死于一句"好圣孙"。'],
+['胡广','内阁大学士·文渊阁大学士','文臣','2','1418病逝','','','永乐朝第一批内阁成员。与解缙同期。解缙被杀后更谨慎，善终。','',''],
+['金幼孜','内阁大学士·户部尚书','文臣','2','1431病逝','','','朱棣北征随行文臣。擅长撰写诏书。宣德朝继续辅政。','',''],
+['杨士奇','内阁大学士·兵部尚书·少傅','文臣','2 3','1444忧愤死·79岁','三杨之首·太子党·辅政四朝','','仁宣之治的日常运转靠他。管好了帝国管不好儿子——儿子杀人害命毁了他一辈子名声。','★★★★☆','最好的管家。管好了帝国却管不好儿子。'],
+['杨荣','内阁大学士·工部尚书','文臣','2 3','1440病逝·69岁','三杨之一·朱棣军事参谋长','','朱棣五次北征全程参与。朱棣死在榆木川→秘不发丧→朱高炽顺利即位。三杨中最早凋零。','★★★★☆','文人里最懂军事的。他死后五年土木堡。'],
+['杨溥','内阁大学士·礼部尚书','文臣','2 3','1446病逝·74岁','三杨之一·坐过十年诏狱','','被关锦衣卫十年→每天读书→出狱后什么都没说开始工作。三杨中骨头最硬。','★★★★★','诏狱十年，出来什么都没说。没被打垮、没变黑暗。'],
+['夏原吉','户部尚书','文臣','2','1430病逝','太子党','','永乐朝财政总管。唯一敢对朱棣说"不可以"。被关进监狱→朱棣临死"夏原吉爱我"。','★★★★☆','唯一敢对朱棣说"不"的人。'],
+['蹇义','吏部尚书','文臣','2','1435病逝','','','六朝元老（洪武→宣德）。与夏原吉齐名。管人事几十年从不徇私。','',''],
+['朱高煦','汉王（夺位失败）','皇帝','2','1426被铜缸烤死','朱棣次子','','一生觉得"我应该当太子"。朱棣"勉之世子多疾"让他误会一辈子。造反→被俘→伸脚绊倒皇帝→扣铜缸烤死。','★☆☆☆☆','被父亲一句话害了一辈子。'],
+['张辅','征夷将军·英国公','武将','2','1449土木堡战死·74岁','张玉之子','','平定安南。四朝元老。74岁随朱祁镇北征→土木堡战死。父子两代同一结局。','★★★★☆','74岁本可不去的土木堡，他去了。两代忠勇。'],
+['朱高炽','明仁宗·洪熙皇帝','皇帝','2','1425病逝·47岁','朱棣长子·子朱瞻基','释放忠臣 · 叫停下西洋 · 减轻赋税 · 大赦天下','极度肥胖。等了21年太子。即位第一天释放忠臣叫停下西洋。10个月后死了。','★★★★☆','在位仅10个月却改变了帝国航向。'],
+['朱瞻基','明宣宗·宣德皇帝','皇帝','2','1435病逝·37岁','朱高炽长子·子朱祁镇/朱祁钰','仁宣之治 · 撤出安南 · 平朱高煦叛乱 · 内阁成熟化','明朝最完美的皇帝。烤死造反的叔叔。撤出安南——知道什么时候该放手。最大的毛病是喜欢斗蟋蟀。37岁死了。','★★★★★','明朝最"正常"的皇帝。唯一遗憾：37岁死了。'],
+['太皇太后张氏','太皇太后（正统初年摄政）','女性','2 3','1442去世','朱高炽之妻·朱瞻基之母·朱祁镇祖母','','正统初年定海神针。不称帝不垂帘。差点杀了王振——朱祁镇跪地求情。她死后七年，土木堡。','★★★★★','有她和没她是两个世界。'],
+['朱祁镇','明英宗·正统/天顺皇帝','皇帝','2 3','1464病逝·37岁','朱瞻基长子·弟朱祁钰·妻钱皇后','土木堡之变 · 废除殉葬制度 · 夺门复位','9岁即位→信任王振→23岁土木堡被俘→保持尊严→被弟囚南宫七年→靠妻做针线活养活→31岁夺门复位→杀于谦→临终废殉葬。','★★☆☆☆','不是好皇帝，但有人味。'],
+]);
+
+// ==== 第三部 · 妖孽宫廷 ====
+CH.push.apply(CH,[
+['朱祁钰','景泰帝（在位8年）','皇帝','3','1457被废·死','朱瞻基次子·兄朱祁镇','支持于谦打赢北京保卫战 · 稳定土木堡后局面','被于谦拥立。起初不想当→"哥哥还活着"。当了八年→不肯还位。夺门之变被废。','★★★☆☆','被硬推上去的皇帝。起初不想当，后来不肯让。'],
+['于谦','兵部尚书·太子少保','文臣','3','1457被杀·60岁','对手王振/石亨/徐有贞','','"粉骨碎身浑不怕，要留清白在人间"。1449北京保卫战击败也先救了一个王朝。八年后被这个王朝的皇帝杀了。抄家时空无一物。','★★★★★','一个人救了一个王朝，然后被这个王朝杀了。'],
+['王振','司礼监掌印太监','太监','2 3','1449土木堡被杀','朱祁镇的"王先生"','','读书人考不上科举→自阉入宫。朱祁镇从小叫他"王先生"。太皇太后死后→专权→说服亲征→土木堡。','★☆☆☆☆','有文化没见识+有权力没能力+有野心没分寸→土木堡。'],
+['也先','瓦剌太师·淮王','蒙古','3','1455被部下杀','脱欢之子·统一瓦剌','','统一蒙古。1449土木堡俘虏明朝皇帝→在北京城下被于谦挡住→发现俘虏一文不值→放人。','',''],
+['杨洪','宣府总兵·昌平侯','武将','3','善终','','','土木堡后也先挟持朱祁镇到宣府叫门。杨洪站城头说"天黑不开门是规矩"——硬是没开。','',''],
+['孙镗','都督佥事','武将','3','善终','','','北京保卫战德胜门血战主力。也先精锐骑兵冲击下死守不退。于谦手下除石亨外最重要武将。','',''],
+['杨善','礼部侍郎·出使瓦剌正使','文臣','3','善终','','','一张嘴把朱祁镇从也先手里"说"回来。没花一文赎金没签不平等条约。口才天花板。','',''],
+['范广','都督同知','武将','3','1457被石亨诬杀','于谦派','','北京保卫战重要将领。于谦最信任的武将之一。夺门之变后石亨诬其谋反→被杀。','',''],
+['钱皇后','孝庄睿皇后','女性','3','1468卒','夫:朱祁镇','','朱祁镇被俘→拿出所有首饰换赎金→哭瞎眼跪瘸腿。被囚南宫七年→做针线活养活丈夫。','★★★★★','哭瞎眼跪瘸腿做针线活养被囚的丈夫。'],
+['袁彬','锦衣卫校尉','小人物','3','善终','','','土木堡后所有人都跑了，只有袁彬留在被俘的朱祁镇身边。在草原上照顾他一年多。','',''],
+['喜宁','御用监太监','太监','3','1450被也先处死','','','土木堡被俘后叛变投敌。向也先提供情报带路南侵。明朝用反间计让也先处死了他。','',''],
+['刘球','翰林侍讲','文臣','3','1443被王振杀害','','','上书反对王振专权→王振命人杀害肢解。文官反抗太监付出生命代价的第一人。','',''],
+['石亨','镇朔大将军·忠国公','武将','3','1460死于狱中','夺门派','','北京保卫战英雄→夺门之变策划者→权势熏天→飞扬跋扈→试图谋反→死于狱中。','☆☆☆☆☆','从英雄到叛贼。始于"贪"。'],
+['曹吉祥','司礼监太监','太监','3','1461谋反被杀','夺门派','','参与夺门之变→权势熏天→怕步石亨后尘→亲自策划武装叛乱→败露处死。','☆☆☆☆☆','太监造反第一人。'],
+['徐有贞','内阁首辅·华盖殿大学士','文臣','3','1472卒','夺门派·原名徐珵','','土木堡后提议逃跑被于谦驳斥→记仇改名→策划夺门→"不杀于谦此举为无名"→杀于谦→当首辅→内斗垮台→流放。','☆☆☆☆☆','小人完整循环。'],
+['王文','内阁大学士·吏部尚书(景泰朝)','文臣','3','1457被处死','于谦的盟友','','景泰朝内阁重臣。夺门之变后和于谦同日被杀。刑场上对于谦说："我们一起去。"','',''],
+['陈循','内阁首辅·华盖殿大学士(景泰朝)','文臣','3','夺门后流放','于谦的盟友','','景泰朝首辅。夺门之变后被石亨徐有贞清洗流放。','',''],
+['李贤','内阁大学士·天顺朝首辅','文臣','3','1467病逝·善终','','','天顺朝最关键的大臣。石亨曹吉祥乱政期间唯一能在夹缝里制衡他们的文官。','',''],
+['朱见深','明宪宗·成化皇帝','皇帝','3','1487病逝·41岁','朱祁镇长子·童年被废太子→恢复·子朱祐樘','稳定成化朝局 · 设西厂 · 平荆襄流民','童年创伤决定一生。2岁被废→所有人抛弃→只有万宫女在。专宠万贵妃（大17岁）。设西厂，汪直横行。','★★☆☆☆','童年创伤毁了一生的判断力。在"不折腾"上比父亲做得好。'],
+['万贵妃','皇贵妃（后宫之主）','女性','3','1487病逝','比朱见深大17岁的宫女→一生专宠','','朱见深2岁被废→所有人离开→只有万贞儿留下。"全世界都抛弃我只有你在"→一生离不开她。','★★★☆☆','被妖魔化也值得理解。她的恶源于恐惧。'],
+['纪氏','宫女→追封淑妃','小人物','3','1475被万贵妃害死','朱祐樘生母','','被朱见深临幸怀孕→万贵妃派人打胎→打胎的人没忍心→在冷宫偷偷生下朱祐樘→怀恩秘密抚养6年→朱见深知道后→她随即被害。','★★★★★','她的遗产——她生的孩子成了弘治中兴的缔造者。'],
+['怀恩','司礼监掌印太监','太监','3','善终','','','太监里极少的"好人"。万贵妃害死后宫婴儿→他和宫女秘密保护朱祐樘6年。没有他弘治中兴不会发生。','★★★★★','保护朱祐樘6年——没有他就没有弘治中兴。'],
+['汪直','西厂提督·御马监太监','太监','3','被贬后下落不明','','','成化朝最嚣张的太监。十几岁掌西厂。"三品以下官员都要跪"。1482年朱见深厌烦→贬黜。','★★☆☆☆','王振2.0。但皇帝厌烦→一夜清零。'],
+['尚铭','东厂提督','太监','3','被汪直斗倒·贬黜','','','成化朝东厂提督。和汪直死对头——互相派特务监视。太监内斗的精华。','',''],
+['梁芳','御马监太监·传奉官掌控者','太监','3','被朱祐樘贬黜','','','成化朝最贪的太监。靠万贵妃起家。卖官鬻爵。把国库搬空供万贵妃挥霍。','',''],
+['万安','内阁首辅·"纸糊三阁老"之首','文臣','3','被朱祐樘罢免','','','纸糊三阁老——万安、刘珝、刘吉。什么都不做。万安给万贵妃献媚药自称"侄子"。朱祐樘即位→赶出朝廷。','',''],
+['刘珝','内阁大学士·"纸糊三阁老"之一','文臣','3','被朱祐樘罢免','','','纸糊三阁老之二。偶尔还敢说几句真话，但总体上无所作为。','',''],
+['刘吉','内阁大学士·"纸糊三阁老"之一','文臣','3','被朱祐樘罢免','','','外号"刘棉花"——怎么弹劾都不倒，越弹越厚。靠巴结万贵妃和太监立足18年。','',''],
+['商辂','内阁大学士·唯一连中三元者','文臣','3','被贬后善终','','','中国科举史上唯一"连中三元"（解元+会元+状元）。成化朝少数敢对抗汪直的大臣。','',''],
+['彭时','内阁大学士·吏部尚书','文臣','3','1475病逝·善终','','','成化朝少数敢和万安对着干的正直文官。孤掌难鸣。','',''],
+['王恕','南京兵部尚书·吏部尚书','文臣','3','1508病逝·93岁','','','成化→弘治的"第一直臣"。民谣："两京十二部，独有一王恕"。93岁去世。','',''],
+['马文升','兵部侍郎→兵部尚书→吏部尚书','文臣','3','1510病逝·85岁','','','弘治中兴核心重臣。先在兵部主持西北边防，后在吏部选拔贤能。"王马"并称。','',''],
+['李孜省','道士·通政司右通政(正三品)','小人物','3','朱祐樘即位后被处死','','','成化朝最有权势的方士。以炼丹术和房中术获宠。从道士做到正三品实权官。朱祐樘即位→下狱拷打至死。','',''],
+['继晓','僧人·"妖僧"','小人物','3','朱祐樘即位后被处死','','','成化朝"一僧一道"中的僧。密宗法术+春药获宠。和李孜省把朝廷搞得乌烟瘴气。','',''],
+['朱祐樘','明孝宗·弘治皇帝','皇帝','3','1505病逝·36岁','朱见深之子·童年被秘密抚养6年·母纪氏','弘治中兴 · 整顿吏治 · 减免赋税 · 限制宦官 · 一夫一妻','在怀恩和宫女秘密保护下活到6岁才被父亲知道。一生只有一个皇后——中国唯一一夫一妻皇帝。对儿子朱厚照过于放纵。','★★★★★','明朝最后的"好皇帝"。唯一一夫一妻的皇帝。'],
+['朱厚照','明武宗·正德皇帝','皇帝','3','1521病逝·31岁','朱祐樘与张皇后独子','','明朝最能折腾的皇帝。建豹房、自封"威武大将军"、出关巡游。喜欢当"将军"不喜欢当皇帝。即位标志着弘治中兴戛然而止。','★★☆☆☆','不是暴君也不是昏君——是一个被宠坏的大男孩。'],
+['刘健','内阁首辅·"弘治三君子"之首','文臣','3','正德朝被刘瑾斗倒','','','人称"刘断公"——脾气火爆，遇事拍案即断，从不拖泥带水。弘治中兴每一项政策背后都有他的影子。','',''],
+['李东阳','内阁大学士·"弘治三君子"之一','文臣','3','1516病逝','','','人称"李谋公"——性子慢、心思深、善谋划。三朝元老。刘健谢迁被刘瑾赶走后独自留下忍辱负重。','',''],
+['谢迁','内阁大学士·"弘治三君子"之一','文臣','3','正德朝被刘瑾斗倒','','','人称"谢公尤侃侃"——口才极好，朝堂辩论从未输过。科举状元出身。','',''],
+['刘大夏','兵部尚书','文臣','3','正德朝被刘瑾迫害·流放','','','弘治年间有人提议重下西洋——他反对。把郑和海图藏匿/销毁。从此中国再也没有远洋舰队。','',''],
+['王阳明(守仁)','南京兵部尚书·新建伯','文臣','3','1529病逝·57岁','','','创立"心学"（知行合一、致良知）。正德年间宁王造反，35天平定叛乱。因得罪刘瑾被贬龙场悟道。中国极少数"三不朽"人物。','★★★★★','立德、立功、立言三不朽。明朝文官中最能打、武将中最有思想的人。'],
+['刘瑾','司礼监掌印太监·"八虎"之首','太监','3','1510被凌迟处死','','','正德朝最有权势的太监。朱厚照贪玩不管事——刘瑾实际掌控帝国。王阳明得罪他被贬龙场。被张永告发谋反，凌迟处死。','☆☆☆☆☆','太监专权终极形态——皇帝不管事，太监当皇帝。'],
+['张永','御马监太监·"八虎"之一','太监','3','嘉靖朝善终','','','八虎中唯一有好下场的。被杨一清说服告发刘瑾谋反→刘瑾被凌迟。太监间的内斗决定了帝国命运。','★★★☆☆','太监里少见的"识时务者"。'],
+['王琼','兵部尚书','文臣','3','1532病逝·善终','','','力排众议提拔王阳明，在宁王之乱时顶住压力给予支持。没有王琼就没有王阳明的战功。','★★★★☆','最好的兵部尚书——知道谁是最能打的文官。'],
+['杨一清','右都御史·内阁大学士','文臣','3','1530病逝·善终','','','扳倒刘瑾的关键人物。安化王之乱——在军中说服张永揭发刘瑾→刘瑾被凌迟。"用太监杀太监"的经典案例。','★★★★☆','利用太监之间的矛盾除掉最大的太监。'],
+['杨廷和','内阁首辅·"三十七天代理皇帝"','文臣','3','1529致仕·善终','','','正德→嘉靖过渡期实际掌权者。朱厚照驾崩无子——在37天里代行皇权：选定嘉靖继位、诛杀江彬、革除正德弊政。后因"大礼议"与嘉靖冲突致仕。','★★★★☆','在没有皇帝的时候，证明了首辅可以比皇帝更高效。'],
+['江彬','宣府总兵·正德朝权臣','武将','3','1521被杨廷和诛杀','','','边将出身，因陪朱厚照玩打仗获宠。怂恿皇帝巡游边塞、出入豹房，把持朝政。朱厚照病重时试图拥兵自重。朱厚照驾崩→杨廷和在37天代政期间将其逮捕处死。不是太监胜似太监的权臣。','☆☆☆☆☆','武将版的王振——靠皇帝宠信起家，皇帝一死就什么都没有了。'],
+['唐伯虎(寅)','江南四大才子之首·画家诗人','文臣','3','1524贫病而逝·54岁','','','明代最著名的画家和诗人之一。弘治年间科举卷入泄题案→被革去功名→从此绝意仕途。宁王朱宸濠慕名招揽→唐伯虎看出宁王有反意→装疯裸奔脱身。', '★★★☆☆','才华横溢但命运多舛。装疯逃出宁王府是他一生最聪明的决定。'],
+]);
+
+// ==== 第四部 · 粉饰太平 ====
+CH.push.apply(CH,[
+['朱厚熜','明世宗·嘉靖皇帝','皇帝','4','1567驾崩·60岁','朱祐樘之侄·朱厚照堂弟·被杨廷和从湖北接到北京即位','大礼议 · 嘉靖中兴(前期) · 修道炼丹(后期)','15岁从湖北藩王府被接到北京当皇帝。即位第一仗——大礼议：要给自己的生父上皇帝尊号。杨廷和等三朝元老集体反对→嘉靖用三年时间全部清出朝廷。前期励精图治——嘉靖中兴；后期沉迷道教炼丹——二十多年不上朝。严嵩专权、庚戌之变、倭寇肆虐都在他在位期间。','★★★☆☆','明朝最聪明的皇帝。十五岁就能在"大礼议"中击败三朝元老杨廷和。但聪明反被聪明误——过于自信导致后期完全失控。'],
+['杨廷和','内阁首辅·"三十七天代理皇帝"','文臣','4','1529致仕·善终','','','(贯穿3/4部) 正德→嘉靖过渡期掌权者。朱厚照驾崩无子→37天代行皇权→选定嘉靖继位→诛杀江彬。后因大礼议与嘉靖激烈冲突→被罢免。','★★★★☆','文官权力的巅峰也是极限——没有皇帝时他是皇帝，皇帝回来后他就是绊脚石。'],
+['张璁','内阁首辅·大礼议关键人物','文臣','4','1539致仕','','','大礼议中站在嘉靖一边——论证皇帝可以给自己的生父上尊号。嘉靖赢了→张璁火箭提拔→入阁当首辅。从无名小官到首辅只用了六年。','★★★☆☆','看准风向站队，一飞冲天。大礼议是文官站队最残酷的一次筛选。'],
+['夏言','内阁首辅·被严嵩害死','文臣','4','1548被斩首','','','嘉靖朝前期最重要的大臣。支持收复河套→被严嵩抓住机会诬陷→下狱→被杀。他是严嵩专权的第一个祭品。','★★★★☆','有能力但不够狠。在严嵩这种对手面前，不会藏锋就是催命符。'],
+['严嵩','内阁首辅·明朝六大奸臣之一','文臣','4','1567贫病而死·87岁','子严世蕃','嘉靖中后期（1548-1562）实际掌控朝廷。青词写得好——靠着给嘉靖写道教祭祀文获得信任。排除异己（杀夏言、杨继盛等）、卖官鬻爵、结党营私。庚戌之变时不让嘉靖知道真相。被徐阶用十几年时间慢慢扳倒。','☆☆☆☆☆','不是最聪明的，但是最会揣摩皇帝心思的。嘉靖要什么他就给什么——青词、祥瑞、顺从。他对嘉靖说了十四年"Yes"，于是当了十四年首辅。'],
+['严世蕃','严嵩之子·工部侍郎','文臣','4','1565被斩首','严嵩之子','','严嵩真正的"大脑"。父亲靠青词上位，他靠智谋操控朝政。聪明绝顶但心狠手辣。后因贪污和擅权被徐阶扳倒——斩首。严嵩晚年被抄家后在墓地旁搭草棚住，87岁凄凉死去。','☆☆☆☆☆','比父亲更聪明，也比父亲更狂妄。严嵩最大的软肋就是这个儿子。'],
+['徐阶','内阁首辅·扳倒严嵩的人','文臣','4','1583病逝·81岁','','','嘉靖朝最会隐忍的人。在严嵩权势熏天的十四年里——表面恭顺、暗中布局。救下了海瑞、保护了张居正。1562年终于等到机会→借着嘉靖对严嵩的信任动摇→一举扳倒严嵩。即位后提拔张居正、高拱。','★★★★★','忍了十四年，等一个机会。严嵩最大的敌人不是夏言——是徐阶。因为徐阶比严嵩更懂嘉靖。'],
+['杨继盛','兵部员外郎·弹劾严嵩被杀','文臣','4','1555被斩首·40岁','','','上《请诛贼臣疏》弹劾严嵩十大罪状→被下狱拷打→在狱中用碎碗片自己刮腐肉（"椒山自有胆"）→被斩首。死前写"浩气还太虚，丹心照千古。生平未报国，留作忠魂补。"','★★★★★','用一条命照亮了严嵩的黑暗。他的死让所有人看到了严嵩的真面目。'],
+['海瑞','户部主事·"海青天"','文臣','4','1587病逝·74岁','','','上《治安疏》骂嘉靖——"嘉靖者，言家家皆净而无财用也"。嘉靖大怒要杀他→太监说这个人买好了棺材等在宫外。嘉靖看了一遍又一遍奏疏→说"这个人比得上比干，但朕不是纣王"→关进监狱没杀。嘉靖死后获释——天下百姓夹道欢迎。','★★★★★','中国历史上最著名的清官。抬着棺材骂皇帝——这需要多大的勇气。'],
+['胡宗宪','浙直总督·倭寇克星','武将','4','1565狱中自杀·53岁','','','东南抗倭总指挥。不靠硬打靠脑子——用离间计离间倭寇头目汪直和徐海、收买徐海部将、利用王翠翘劝降→徐海自尽。提拔了戚继光和俞大猷。后因严嵩倒台被牵连→在狱中自杀。死前写"宝剑埋冤狱，忠魂绕白云"。','★★★★☆','最会算人心的统帅。除掉徐海不是靠刀，是靠收买、挑拨、利用人性。但算不过朝堂上的刀。'],
+['戚继光','抗倭名将·"戚家军"创始人','武将','4','1588病逝·60岁','','','中国历史上最著名的军事家之一。招募义乌矿工组建"戚家军"——用鸳鸯阵对抗倭寇。在东南沿海打了十几年——几乎百战百胜。后调任北方防御蒙古。著有《纪效新书》——实战军事教科书。','★★★★★','最好的将军不是最勇猛的——是最会练兵的。矿工被他训练成天下无敌的戚家军。'],
+['俞大猷','抗倭名将·与戚继光齐名','武将','4','1579病逝·77岁','','','抗倭名将。和戚继光合称"俞龙戚虎"。战功赫赫但仕途坎坷——多次被诬陷下狱。写了《正气堂集》。为人耿直不擅官场——所以总是被排挤。','★★★★☆','能打仗不会来事。戚继光有胡宗宪撑腰，俞大猷什么都没有——但倭寇照样怕他。'],
+['徐海','倭寇头目','对手','4','1556被胡宗宪围杀','名妓王翠翘(情人)','','和尚出身的倭寇头目。手下数万海盗纵横东南沿海。胡宗宪用离间计：收买他的部将→挑拨他和汪直的关系→利用王翠翘劝降→假意招安→翻脸围攻沈家庄→徐海跳水自尽。到死都不知道王翠翘帮了胡宗宪。','','全程没打一场硬仗就被胡宗宪拆成孤家寡人。'],
+['汪直(倭寇)','倭寇总头目·徽商出身','对手','4','1559被斩首','','','徽商出身。在日本平户建立基地，武装贸易纵横东海。本质是商人不是海盗——一直想被朝廷招安。胡宗宪答应招安后设伏诱捕→押送杭州斩首。死前说"杀我一人，倭患更大"。果然——他死后倭寇失去统一领导，更疯狂地四处劫掠。','','一个想当合法商人的走私犯。胡宗宪答应了他一切条件——然后杀了他。'],
+['王翠翘','名妓·徐海情人','女性','4','1556投水自尽','情人:徐海','','当年明月写了最动人的女配角之一。徐海最信任的女人。胡宗宪派人说服她劝徐海投降→她信了"平安过日子"的诺言→天天在徐海耳边劝降→徐海投降→被胡宗宪围杀。得知徐海已死→投水自尽。她从头到尾是被利用的。','★★★★★','全书最让人心碎的女性之一。她真心想帮徐海"走正道"——结果被当成工具，害死了最爱的男人。'],
+['朱载坖','明穆宗·隆庆皇帝','皇帝','4','1572驾崩·36岁','嘉靖第三子·子朱翊钧(万历)','隆庆开关 · 废除海禁 · 开放海外贸易','嘉靖死后即位。在位仅6年——最大的贡献是"隆庆开关"：废除海禁、开放海外贸易。倭寇问题的根本原因——不是日本人太能打，而是海禁逼得沿海商民只能当海盗。隆庆开放海禁后，倭寇大幅减少。为张居正改革奠定基础。','★★★★☆','在位最短的明君之一。最大的成就——终于有皇帝想明白了：海禁才是倭寇的根源。'],
+['高拱','内阁首辅·隆庆朝重臣','文臣','4','1578病逝·善终','','','隆庆朝首辅。和徐阶、张居正互相倾轧。能力极强但性格暴躁——和所有人吵翻。隆庆死后被张居正联合太监冯保赶出朝廷。','★★★☆☆','能做事不能做人。他的失败是张居正崛起的前奏。'],
+['张居正','内阁大学士·后来的万历首辅','文臣','4','1582病逝·58岁','','','(第四部只是他的早期，巅峰在第五部) 嘉靖朝进士→隆庆朝入阁→万历朝成为首辅。在第四部中他主要作为徐阶的门生和接班人出现——在严嵩和徐阶的斗争中站在徐阶一边。第四部结束时他刚进入权力核心。','★★★★★','第四部只是他的序章。第五部他会成为中国历史上最有权力的首辅。'],
+]);
+
+// ==================== RENDER ENGINE ====================
+
+// ==================== RENDER ENGINE ====================
+var BADGE={皇帝:1,文臣:3,武将:2,太监:4,蒙古:5,女性:6,小人物:7,对手:7,事件:7};
+var EMP=['朱元璋','朱标','朱允炆','朱棣','朱高炽','朱瞻基','朱祁镇','朱高煦','朱祁钰','朱见深','朱祐樘','朱厚照'];
+
+function renderChars(){
+  var h='';
+  for(var b=0;b<BKS.length;b++){
+    var bk=BKS[b];
+    var cards=CH.filter(function(c){return c[3].split(' ').indexOf(String(bk.id))!==-1;});
+    cards.sort(function(a,b){
+      var ae=EMP.indexOf(a[0]),be=EMP.indexOf(b[0]);
+      if(ae>=0&&be<0)return -1;if(ae<0&&be>=0)return 1;
+      if(ae>=0&&be>=0)return ae-be;return 0;
+    });
+    h+='<div class="cis" data-book="'+bk.id+'">第'+['','一','二','三','四','五','六','七'][bk.id]+'部 · '+bk.name+'（'+bk.yr+'）</div>\n';
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i],bi=BADGE[c[2]]||7;
+      h+='<div class="citem" data-tags="'+c[2]+'" data-name="'+c[0]+'" data-book="'+c[3]+'">';
+      h+='<div class="ci-hd"><span class="ci-nm">'+c[0]+'</span><span class="ci-pos">'+c[1]+'</span><span class="ci-tg b'+bi+'">'+c[2]+'</span><span class="ci-meta">📖 '+c[4]+'</span></div>';
+      if(c[5])h+='<div class="ci-body" data-lbl="家族"><span class="ci-lbl">家族：</span>'+c[5]+'</div>';
+      if(c[6])h+='<div class="ci-body" data-lbl="政绩"><span class="ci-lbl">政绩：</span>'+c[6]+'</div>';
+      if(c[7])h+='<div class="ci-body" data-lbl="关键"><span class="ci-lbl">关键：</span>'+c[7]+'</div>';
+      if(c[8])h+='<div class="ci-body" data-lbl="评级"><span class="ci-lbl">评级：</span>'+c[8]+'</div>';
+      if(c[9])h+='<div class="ci-body" data-lbl="评价"><span class="ci-lbl">评价：</span>'+c[9]+'</div>';
+      h+='</div>\n';
+    }
+  }
+  document.getElementById('cl').innerHTML=h;
+  document.getElementById('tc').textContent=CH.length;
+  document.getElementById('rct').textContent='共 '+CH.length+' 人';
+}
+
+// ==================== INTERACTION ====================
+var curBook='all',compact=true;
+
+function flt(){
+  var s=document.getElementById('s').value.trim().toLowerCase();
+  var items=document.querySelectorAll('#cl .citem');
+  var headers=document.querySelectorAll('#cl .cis');
+  var n=0;
+  items.forEach(function(it){
+    var name=(it.dataset.name||''),book=(it.dataset.book||''),txt=it.textContent.toLowerCase(),show=true;
+    if(s&&name.indexOf(s)===-1&&txt.indexOf(s)===-1)show=false;
+    if(curBook!=='all'&&book.split(' ').indexOf(curBook)===-1)show=false;
+    if(show){it.classList.remove('hidden');n++}else it.classList.add('hidden');
+  });
+  headers.forEach(function(h){
+    var hb=h.dataset.book||'';
+    if(curBook==='all'||hb===curBook)h.classList.remove('hidden');else h.classList.add('hidden');
+  });
+  document.getElementById('rct').innerHTML=(s||curBook!=='all')?'显示 <b>'+n+'</b> 人':'共 <b>'+n+'</b> 人';
+}
+
+window.setBook=function(bk,btn){
+  curBook=bk;
+  document.querySelectorAll('.bkbtn').forEach(function(b){b.classList.remove('on')});
+  btn.classList.add('on');flt();
+};
+
+window.switchTab=function(t){
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
+  document.getElementById('view-'+t).classList.add('active');
+  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('on')});
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    var m={chars:'全人物',rel:'关系图',fam:'世系',pos:'官职',tl:'时间轴'};
+    if(b.textContent.includes(m[t]))b.classList.add('on');
+  });
+  var bkbar=document.querySelector('.bkbar');
+  if(bkbar)bkbar.style.display=t==='chars'?'flex':'none';
+  if(t==='chars')flt();
+  if(t==='tl')setTimeout(function(){renderTL(tlScale)},50);
+  window.scrollTo(0,0);
+};
+
+window.toggleCompact=function(){
+  compact=!compact;
+  var cl=document.getElementById('cl');
+  var btn=document.getElementById('cb');
+  if(compact){cl.classList.add('compact');btn.textContent='📋 紧凑'}
+  else{cl.classList.remove('compact');btn.textContent='📄 详细'}
+};
+
+document.getElementById('s').addEventListener('input',flt);
+
+// ==================== TIMELINE ====================
+var tlScale=10,tlData={base:1328,end:1572,
+emperors:[['朱元璋 洪 武 1368-1398',1368,1398,'var(--r)'],['建文',1398,1402,'#c4973b'],['朱棣 永 乐 1402-1424',1402,1424,'var(--b)'],['宣德 1425-35',1425,1435,'var(--b)'],['朱祁镇 正统 1435-49',1435,1449,'var(--g)'],['景泰 1449-57',1449,1457,'#777'],['天顺 57-64',1457,1464,'var(--g)'],['朱见深 成 化 1464-1487',1464,1487,'var(--go)'],['朱祐樘 弘治 1487-1505',1487,1505,'var(--go)'],['朱厚照 正德 1505-1521',1505,1521,'#8a4a6a'],['朱厚熜 嘉靖 1521-1567',1521,1567,'var(--r)'],['朱载坖 隆庆 1567-1572',1567,1572,'var(--r)']],
+events:[
+[1344,'1344 家人饿死',1,'var(--r)',22,'黄河决口引发瘟疫蝗灾旱灾，朱元璋父、母、兄长一月内相继饿死。','16岁入皇觉寺为僧，不久外出乞讨三年游历淮西。','磨炼出钢铁般的意志和极度的多疑。'],
+[1352,'1352 投军',1,'var(--r)',54,'儿时伙伴汤和来信邀请投奔郭子兴。刚到城门口差点被当细作处死。','郭子兴收为亲兵，同年将养女马氏嫁给他。','一个乞丐的命运转折。'],
+[1363,'1363 鄱阳湖',1,'var(--r)',22,'陈友谅乘虚攻洪都，朱文正死守85天。','朱元璋回师，20万vs60万水战。分队轮战→铁索连舟→火攻→陈友谅中流矢而死。','一战定天下。'],
+[1368,'1368 建国',1,'var(--r)',54,'灭张士诚统一南方，派徐达常遇春25万大军北伐。','徐达攻克大都，元顺帝北逃。朱元璋在南京称帝，国号大明。','中国历史上唯一由南向北统一全国的成功北伐。'],
+[1380,'1380 废丞相',0,'var(--r)',22,'胡惟庸独断专行多年。朱元璋以谋反罪处死他。','朱元璋宣布永不设丞相，中书省废除，六部直接对皇帝负责。','延续1500多年的丞相制度终结。'],
+[1392,'1392 朱标去世',0,'var(--r)',54,'太子朱标巡视陕西染病，回南京后病逝。','朱元璋立朱标之子朱允炆为皇太孙。次年蓝玉案爆发。','明朝历史最大的转折点之一。'],
+[1399,'1399 靖难之役',1,'var(--b)',22,'建文帝削藩连废五王。朱棣装疯骗过监视，以800亲兵起兵。','三年战争。朱棣以少胜多。','篡位者的合法性焦虑驱动了整个永乐时代。'],
+[1402,'1402 朱棣登基',1,'var(--b)',54,'南京城破建文帝失踪。朱棣拜谒明孝陵后登基。','清洗建文旧臣：方孝孺诛十族、铁铉油炸。','篡位者开始了用22年证明自己的征程。'],
+[1405,'1405 下西洋',0,'var(--b)',22,'朱棣派郑和率27800人首次远航。动机可能包括寻找建文帝。','七次远航历时28年到达非洲东海岸。','人类航海史上的奇迹。'],
+[1421,'1421 迁都北京',0,'var(--b)',54,'朱棣耗费14年修建紫禁城。1421年正式迁都。','迁都后仅四个月三大殿遭雷击焚毁。朱棣下罪己诏但绝口不提搬回。','北京从此成为中国政治中心600年。'],
+[1424,'1424 朱棣驾崩',0,'var(--b)',22,'第五次北征漠北。班师途中在榆木川病逝。','遗言"夏原吉爱我"——终于承认那个劝他不要打仗的人是对的。','永乐时代的账单：辉煌但疲惫。'],
+[1435,'1435 幼主即位',1,'var(--g)',54,'朱瞻基37岁突然病逝。9岁朱祁镇即位。','太皇太后张氏摄政，三杨辅政。正统初年成为"最后的平静"。','她死后七年土木堡。'],
+[1442,'1442 王振专权',0,'var(--g)',22,'太皇太后去世三杨凋零。王振开始专权。','朱祁镇从小叫他"王先生"绝对信任。','太监专权导致7年后明朝最大军事灾难。'],
+[1449,'1449 土木堡',1,'var(--g)',54,'王振说服朱祁镇亲征瓦剌。50万大军仓促出京。','退至土木堡绝地被也先包围。全军覆没朱祁镇被俘。','明朝最大的军事灾难。'],
+[1449,'1449 北京保卫战',0,'var(--g)',22,'满朝恐慌有人提议迁都。于谦说：不，我们守。','于谦拥立朱祁钰，组织22万残兵击败也先。','于谦一个人救了一个王朝。'],
+[1457,'1457 夺门之变',1,'var(--g)',54,'景泰帝病重。石亨曹吉祥徐有贞打开南宫抬朱祁镇回宫。','第二天大臣上朝发现龙椅上换了人。','复位的代价：于谦必须死。'],
+[1457,'1457 于谦被杀',1,'#b33',22,'徐有贞说"不杀于谦此举为无名"。朱祁镇下旨处死。','于谦被押往刑场，北京百姓沿路哭送。抄家时空无一物。','明朝最不该死的人被他救了的王朝处死了。'],
+[1477,'1477 设西厂',0,'var(--go)',54,'朱见深设立西厂，汪直掌权。','汪直出来时三品以下官员都要跪。1482年朱见深厌烦将其贬黜。','太监权力：皇帝给→嚣张→皇帝收→清零。'],
+[1487,'1487 弘治中兴',1,'var(--go)',22,'朱祐樘即位。罢免万安、处死李孜省继晓、清理传奉官。','整顿吏治减免赋税限制宦官。','明朝最后的回光返照。'],
+[1505,'1505 正德即位',1,'#8a4a6a',54,'朱厚照15岁即位。','从小被父亲过度宠爱——开始了明朝最能折腾的皇帝生涯。','弘治中兴戛然而止。'],
+[1510,'1510 刘瑾被凌迟',1,'#8a4a6a',22,'安化王之乱→杨一清说服张永告发刘瑾谋反。','刘瑾被凌迟处死，太监专权的第三个顶峰崩塌。','一场边陲叛乱引发权力中心地震。'],
+[1519,'1519 宁王之乱',1,'#8a4a6a',54,'江西宁王朱宸濠起兵造反。','王阳明临时募兵35天平定叛乱。','文官也能打胜仗。'],
+[1521,'1521 嘉靖即位',1,'var(--r)',22,'杨廷和选定15岁朱厚熜从湖北入京即位。','大礼议开始——嘉靖要给生父上尊号，杨廷和等群臣反对。','少年皇帝第一仗：三年内清出所有反对者。'],
+[1548,'1548 夏言被杀',0,'var(--r)',22,'夏言支持收复河套→被严嵩诬陷→下狱斩首。','严嵩从此独揽朝政。','严嵩专权的第一个祭品。'],
+[1555,'1555 杨继盛被杀',1,'var(--r)',54,'弹劾严嵩十大罪→下狱→刮骨疗伤→被斩首。','"浩气还太虚，丹心照千古。"','一条命照亮严嵩的黑暗。'],
+[1556,'1556 徐海覆灭',0,'var(--r)',22,'胡宗宪离间计→收买部将→利用王翠翘→假意招安→沈家庄围杀。','徐海跳水自尽，王翠翘投水殉情。','不靠硬打，靠拆解人心。'],
+[1562,'1562 严嵩倒台',1,'var(--r)',54,'徐阶忍了十四年终于等到机会→严世蕃被斩→严嵩抄家。','87岁的严嵩在墓地旁搭草棚凄惨死去。','十四年隐忍，一个机会。'],
+[1566,'1566 海瑞骂皇帝',1,'var(--r)',22,'海瑞上《治安疏》"嘉靖者言家家皆净"→买好棺材等在宫外。','嘉靖大怒但没杀他："比得上比干，朕不是纣王。"','抬着棺材骂皇帝。'],
+[1567,'1567 隆庆开关',1,'var(--r)',54,'嘉靖驾崩→隆庆即位→废除海禁开放海外贸易。','倭寇大幅减少——海禁才是倭寇根源。','明朝终于有皇帝想明白了。'],
+],
+lives:[[1328,1398,'var(--r)','朱元璋 1328-1398'],[1360,1424,'var(--b)','朱棣 1360-1424'],[1399,1435,'var(--b)','朱瞻基 1399-1435'],[1427,1464,'var(--g)','朱祁镇 1427-1464'],[1398,1457,'var(--r)','于谦 1398-1457'],[1402,1446,'#999','三杨辅政 1402-1446'],[1447,1487,'var(--go)','朱见深 1447-1487'],[1470,1505,'var(--go)','朱祐樘 1470-1505'],[1491,1521,'#8a4a6a','朱厚照 1491-1521'],[1472,1529,'var(--go)','王阳明 1472-1529'],[1507,1567,'var(--r)','朱厚熜 1507-1567'],[1480,1567,'var(--r)','严嵩 1480-1567'],[1503,1583,'var(--r)','徐阶 1503-1583'],[1528,1588,'var(--r)','戚继光 1528-1588'],[1514,1587,'var(--r)','海瑞 1514-1587']]};
+
+function renderTL(scl){
+var px=function(y){return(y-tlData.base)*scl;};
+var cvs=document.getElementById('tlcanvas');if(!cvs)return;
+cvs.style.width=(px(tlData.end)+40)+'px';
+var gh='';
+for(var y=tlData.base;y<=tlData.end;y+=10){var x=px(y);gh+='<div class="gline" style="left:'+x+'px"></div>';if(y%20===0||y===tlData.base||y===tlData.end)gh+='<div class="glabel" style="left:'+x+'px">'+y+'</div>';}
+document.getElementById('tlg').innerHTML=gh;
+var eh='';tlData.emperors.forEach(function(e){var l=px(e[1]),w=px(e[2])-px(e[1]);eh+='<div class="tl-emp" style="left:'+l+'px;width:'+w+'px;background:'+e[3]+'">'+e[0]+'</div>';});document.getElementById('tlemp').innerHTML=eh;
+var evh='';tlData.events.forEach(function(e,i){var x=px(e[0]),m=e[2]?' major':'',c=e[3];evh+='<div class="tl-ev-dot'+m+'" style="left:'+x+'px;background:'+c+'"></div><div class="tl-ev-label" style="left:'+x+'px;top:'+e[4]+'px;cursor:pointer" onclick="showEvent('+i+')">'+e[1]+'</div>';});document.getElementById('tlev').innerHTML=evh;
+var lh='';tlData.lives.forEach(function(lf,i){var l=px(lf[0]),w=px(lf[1])-px(lf[0]),cx=px(Math.floor((lf[0]+lf[1])/2)),row=2+i*11;lh+='<div class="tl-life" style="left:'+l+'px;width:'+w+'px;background:'+lf[2]+';top:'+row+'px"></div><div class="tl-life-label" style="left:'+cx+'px;top:'+(row+2)+'px;color:'+lf[2]+';font-weight:600">'+lf[3]+'</div>';});document.getElementById('tllife').innerHTML=lh;
+}
+window.zoomTL=function(scl,btn){tlScale=scl;document.querySelectorAll('.tl-zoom button').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');renderTL(scl);};
+window.showEvent=function(i){var e=tlData.events[i];if(!e)return;var h='<b>📌 '+e[1]+'</b>';if(e[5])h+='<div class="tld-row"><span class="tld-lbl">起因：</span>'+e[5]+'</div>';if(e[6])h+='<div class="tld-row"><span class="tld-lbl">经过：</span>'+e[6]+'</div>';if(e[7])h+='<div class="tld-row"><span class="tld-lbl">后果：</span>'+e[7]+'</div>';document.getElementById('tldetail').innerHTML=h;};
+
+// ==================== INIT ====================
+renderChars();
+document.getElementById('cl').classList.add('compact');
+flt();
+</script>
+</body>
+</html>
